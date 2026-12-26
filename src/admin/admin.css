@@ -1,0 +1,58 @@
+.admin { display: grid; grid-template-columns: 230px 1fr; min-height: 100vh; }
+.admin-side { background: var(--ink); color: var(--paper); padding: 1.25rem; display: flex; flex-direction: column; gap: 1.25rem; }
+.admin-side nav { display: flex; flex-direction: column; gap: 2px; }
+.admin-side nav a { padding: .55rem .75rem; text-decoration: none; font-weight: 600; }
+.admin-side nav a:hover { background: #222; }
+.admin-side nav a.active { background: var(--paper); color: var(--ink); }
+.admin-side .button.ghost { color: var(--paper); border-color: var(--paper); }
+.admin-side .button.ghost:hover { background: var(--paper); color: var(--ink); }
+.admin-who { margin-top: auto; font-size: .9rem; color: #bdbdbd; display: flex; flex-direction: column; gap: .5rem; align-items: flex-start; overflow-wrap: anywhere; }
+.admin-main { padding: 2rem; min-width: 0; animation: enter .25s; }
+.admin-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+.admin-head h1 { font-size: 3.2rem; margin: 0; }
+.row-actions { display: flex; gap: .4rem; justify-content: flex-end; }
+.gate { width: min(460px, 100% - 2rem); margin: 8vh auto; padding: 2rem; border: 3px solid var(--ink); text-align: center; }
+.gate img { margin-bottom: 1rem; }
+.gate form, .gate .form-grid { text-align: left; }
+.gate ol { text-align: left; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-grid .wide { grid-column: 1 / -1; }
+.check { display: flex; align-items: center; gap: .6rem; align-self: end; min-height: 42px; }
+.form-actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: flex-end; margin-top: 1.25rem; }
+.form-error { border-left: 6px solid var(--ink); padding-left: .75rem; font-weight: 700; margin: 1rem 0 0; }
+dialog { width: min(720px, 100% - 1.5rem); max-height: 90vh; padding: 1.5rem; background: var(--paper); color: var(--ink); border: 3px solid var(--ink); }
+dialog[open] { animation: rise .2s ease-out; }
+dialog::backdrop { background: rgb(0 0 0 / .7); }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+.toast { position: fixed; right: 1rem; bottom: 1rem; max-width: calc(100% - 2rem); background: var(--ink); color: var(--paper); border: 2px solid var(--paper); padding: .75rem 1.1rem; font-weight: 600; animation: rise .2s; z-index: 30; }
+.stat-row { display: grid; grid-template-columns: 1fr 64px 64px; gap: .5rem; align-items: center; padding: .3rem 0; border-bottom: 1px solid var(--line); }
+.stat-row label { display: flex; gap: .5rem; align-items: center; min-width: 0; }
+.stat-row input[type='number'] { padding: .25rem .4rem; min-height: 34px; }
+.draft { font-weight: 800; border: 2px dashed var(--ink); padding: 0 .4rem; }
+@media (max-width: 860px) {
+  .admin { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .admin-side { min-width: 0; border-right: 0; border-bottom: 1px solid var(--line); padding: .75rem 1rem; gap: .75rem; }
+  .admin-side nav { flex-direction: row; overflow-x: auto; }
+  .admin-side nav a { white-space: nowrap; }
+  .admin-who { margin: 0; flex-direction: row; justify-content: space-between; align-items: center; }
+  .admin-main { padding: 1.25rem 1rem; }
+}
+@media (max-width: 600px) {
+  .form-grid { grid-template-columns: 1fr; }
+}
+fieldset.field { min-width: 0; }
+/* Phones: each table row becomes a card, so the buttons stay on screen. */
+@media (max-width: 600px) {
+  .admin-table thead { display: none; }
+  .admin-table table, .admin-table tbody, .admin-table tr, .admin-table td { display: block; }
+  .admin-table tr { padding: .6rem .8rem; border-bottom: 1px solid var(--line); }
+  .admin-table .table td { display: flex; justify-content: space-between; gap: 1rem; padding: .2rem 0; border: 0; white-space: normal; text-align: right; }
+  .admin-table td::before { content: attr(data-label); color: var(--grey); text-align: left; }
+  .admin-table .row-actions { flex: 1; flex-wrap: wrap; padding-top: .4rem; }
+}
+.logo-picker { display: flex; gap: 1.25rem; align-items: center; padding: 1rem; border: 2px dashed var(--line); }
+.logo-picker.over { border-color: var(--ink); background: var(--soft); }
+.logo-picker > div { min-width: 0; flex: 1; }
+.logo-picker p { margin: .4rem 0; font-size: .85rem; color: var(--grey); }
+.logo-picker .crest { flex: none; width: 96px; height: 96px; object-fit: contain; }
+@media (max-width: 600px) { .logo-picker { flex-direction: column; text-align: center; } }
