@@ -1,0 +1,8 @@
+project_id = "tps-stars-league"
+
+[auth]
+enable_signup = false
+minimum_password_length = 10
+
+[functions.manage-users]
+verify_jwt = false
